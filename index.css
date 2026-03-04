@@ -1,0 +1,853 @@
+/**
+ * ============================================================
+ * BRAND TOKENS — DR. AGELESS
+ * Preventive, Regenerative & Aesthetic Medicine
+ * Website: https://dr-ageless.com
+ * ============================================================
+ *
+ * This file is part of a Claude Project and serves as the
+ * single source of truth for all design decisions.
+ * Claude must always reference these tokens when generating
+ * any UI, component, or styled output for this project.
+ * ============================================================
+ *
+ * BRAND FONTS — ALWAYS load all three fonts in every output.
+ * Use the @font-face declarations defined in this file.
+ * The source URLs are:
+ *
+ *   CircularStd-Bold (headings, accent, UI labels):
+ *   https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Bold.woff2
+ *
+ *   CircularStd-Book (body / paragraphs):
+ *   https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Book.woff2
+ *
+ *   PPEditorialNew-Ultralight (subtitles / editorial):
+ *   https://raw.githubusercontent.com/sisi-prompt/fonts/main/PPEditorialNew-Ultralight-BF644b21500d0c0.otf
+ *
+ * When generating HTML: include the @font-face rules inline
+ *   in a <style> tag or linked stylesheet.
+ * When generating React/JSX: inject via a <style> tag or
+ *   a global CSS-in-JS block at the component root.
+ * When generating CSS files: the @font-face block at the
+ *   bottom of this file must always be included.
+ *
+ * ============================================================
+ */
+
+:root {
+
+  /* ----------------------------------------------------------
+   * BRAND IDENTITY
+   * ---------------------------------------------------------- */
+  --brand-name:            "Dr. Ageless";
+  --brand-tagline:         "Age less. Live More.";
+  --brand-doctor:          "Dr. Luis Martinez-Rivera, MD, MHP";
+  --brand-specialty:       "Preventive, Regenerative & Aesthetic Medicine";
+  --brand-locations:       "Miami, Puerto Rico, Florida";
+
+
+  /* ----------------------------------------------------------
+   * COLOR PALETTE — BRAND COLORS
+   * Official palette provided by Dr. Ageless
+   * ---------------------------------------------------------- */
+
+  /* Brand palette — exact client-provided hex values */
+  --color-white:           #ffffff;   /* Pure white — primary background */
+  --color-mint-light:      #d2e8e1;   /* Soft mint — secondary background, cards */
+  --color-mint-mid:        #7dc0a4;   /* Mid mint / sage — accents, borders */
+  --color-teal-deep:       #054d4a;   /* Deep teal — primary text, dark bg, CTA */
+  --color-teal-bright:     #34a8a0;   /* Bright teal — interactive, highlights */
+  --color-sand:            #eae7e0;   /* Warm sand / off-white — tertiary bg, dividers */
+
+  /* Tonal scale derived from brand palette */
+  --color-teal-deep-90:    #043e3b;   /* Deeper — hover states on dark */
+  --color-teal-deep-80:    #055451;   /* Slightly lighter deep teal */
+  --color-teal-bright-80:  #2a998f;   /* Muted bright teal — hover */
+  --color-mint-light-60:   #b8d8cf;   /* Deeper mint — disabled states */
+  --color-sand-80:         #d9d5cd;   /* Deeper sand — borders on light bg */
+  --color-sand-40:         #f4f2ef;   /* Lighter sand — subtle backgrounds */
+
+  /* Neutrals — for text legibility */
+  --color-neutral-900:     #0f1a19;   /* Near-black with teal undertone */
+  --color-neutral-700:     #2a3e3c;   /* Dark body text */
+  --color-neutral-500:     #5a706d;   /* Secondary text */
+  --color-neutral-300:     #9ab0ad;   /* Muted / placeholder text */
+  --color-neutral-100:     #dce6e5;   /* Borders / dividers */
+
+  /* Note: No status/error colors defined intentionally.
+   * All visual outputs must stay within the 6 brand colors above.
+   * Do not introduce red, amber, or other off-palette colors. */
+
+
+  /* ----------------------------------------------------------
+   * SEMANTIC COLOR TOKENS
+   * Map brand palette to purpose for consistent UI usage
+   * ---------------------------------------------------------- */
+
+  /* Backgrounds */
+  --bg-primary:            var(--color-white);
+  --bg-secondary:          var(--color-sand);
+  --bg-tertiary:           var(--color-sand-40);
+  --bg-mint:               var(--color-mint-light);
+  --bg-dark:               var(--color-teal-deep);
+  --bg-dark-deeper:        var(--color-teal-deep-90);
+  --bg-accent-light:       var(--color-mint-light);
+
+  /* Text */
+  --text-primary:          var(--color-neutral-700);
+  --text-secondary:        var(--color-neutral-500);
+  --text-muted:            var(--color-neutral-300);
+  --text-on-dark:          var(--color-white);
+  --text-on-dark-muted:    var(--color-mint-light);
+  --text-heading:          var(--color-teal-deep);
+  --text-heading-dark:     var(--color-white);
+  --text-accent:           var(--color-teal-bright);
+  --text-link:             var(--color-teal-deep);
+  --text-link-hover:       var(--color-teal-bright);
+
+  /* Borders */
+  --border-light:          var(--color-sand-80);
+  --border-medium:         var(--color-mint-light-60);
+  --border-accent:         var(--color-teal-bright);
+  --border-dark:           var(--color-teal-deep);
+
+  /* Brand / CTA */
+  --brand-primary:         var(--color-teal-deep);
+  --brand-primary-hover:   var(--color-teal-deep-90);
+  --brand-secondary:       var(--color-teal-bright);
+  --brand-secondary-hover: var(--color-teal-bright-80);
+  --brand-accent:          var(--color-mint-mid);
+
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — FONT FACE DECLARATIONS
+   * Fonts hosted on GitHub (sisi-prompt/fonts repo)
+   * ---------------------------------------------------------- */
+
+  /* See @font-face block at bottom of file */
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — FONT FAMILIES
+   * ---------------------------------------------------------- */
+
+  /* Heading — CircularStd-Bold | ALWAYS UPPERCASE | no letter-spacing | normal line-height */
+  --font-heading:          'CircularStd-Bold', 'Futura', 'Trebuchet MS', sans-serif;
+  --font-heading-transform: uppercase;
+  --font-heading-tracking: 0;            /* No letter spacing */
+  --font-heading-leading:  normal;       /* Normal line spacing */
+  --font-heading-weight:   700;
+
+  /* Subtitle — PPEditorialNew-Ultralight | no letter-spacing | line-height 1.1 */
+  --font-subtitle:         'PPEditorialNew-Ultralight', 'Georgia', serif;
+  --font-subtitle-transform: none;
+  --font-subtitle-tracking: 0;           /* No letter spacing */
+  --font-subtitle-leading: 1.1;          /* Default — loosen to 1.3–1.5 on large display text */
+  --font-subtitle-weight:  200;
+
+  /* Body — CircularStd-Book | letter-spacing 0.7px | line-height 1.3em */
+  --font-body:             'CircularStd-Book', 'Helvetica Neue', Arial, sans-serif;
+  --font-body-transform:   none;
+  --font-body-tracking:    0.7px;        /* Slight optical spacing */
+  --font-body-leading:     1.3em;
+  --font-body-weight:      400;
+
+  /* Accent / Label — CircularStd-Bold | ALWAYS UPPERCASE | letter-spacing 2px */
+  --font-accent:           'CircularStd-Bold', 'Futura', 'Trebuchet MS', sans-serif;
+  --font-accent-transform: uppercase;
+  --font-accent-tracking:  2px;          /* Wide-set for labels/eyebrows */
+  --font-accent-leading:   normal;
+  --font-accent-weight:    700;
+
+  /* UI / Buttons — CircularStd-Bold | UPPERCASE | 2px letter spacing (same as accent) */
+  --font-ui:               'CircularStd-Bold', 'Futura', 'Trebuchet MS', sans-serif;
+  --font-ui-transform:     uppercase;
+  --font-ui-tracking:      2px;
+  --font-ui-weight:        700;
+
+  /* Mono — for data, medical values */
+  --font-mono:             'JetBrains Mono', 'Courier New', monospace;
+
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — SCALE
+   * The minimum font size is 28px — no token in this scale
+   * goes below that. Claude should scale freely upward.
+   * On social post canvases (1080px wide) think in terms of
+   * visual weight, not web px sizes.
+   * ---------------------------------------------------------- */
+
+  --text-base:             28px;        /* absolute floor — nothing smaller than this */
+  --text-lg:               32px;
+  --text-xl:               38px;
+  --text-2xl:              46px;
+  --text-3xl:              56px;
+  --text-4xl:              68px;
+  --text-5xl:              84px;
+  --text-6xl:              100px;
+  --text-hero:             128px;       /* large display / hero headline */
+
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — WEIGHT
+   * ---------------------------------------------------------- */
+
+  --font-light:            300;
+  --font-regular:          400;
+  --font-medium:           500;
+  --font-semibold:         600;
+  --font-bold:             700;
+  --font-extrabold:        800;
+
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — LINE HEIGHT
+   * ---------------------------------------------------------- */
+
+  --leading-none:          1;
+  --leading-tight:         1.2;
+  --leading-snug:          1.35;
+  --leading-normal:        1.5;
+  --leading-relaxed:       1.65;
+  --leading-loose:         1.8;
+
+
+  /* ----------------------------------------------------------
+   * TYPOGRAPHY — LETTER SPACING
+   * ---------------------------------------------------------- */
+
+  --tracking-tighter:      -0.04em;
+  --tracking-tight:        -0.02em;
+  --tracking-normal:       0em;
+  --tracking-wide:         0.05em;
+  --tracking-wider:        0.1em;
+  --tracking-widest:       0.2em;   /* Used for eyebrow labels */
+
+
+  /* ----------------------------------------------------------
+   * SPACING SCALE
+   * ---------------------------------------------------------- */
+
+  --space-0:               0;
+  --space-1:               0.25rem;   /*  4px */
+  --space-2:               0.5rem;    /*  8px */
+  --space-3:               0.75rem;   /* 12px */
+  --space-4:               1rem;      /* 16px */
+  --space-5:               1.25rem;   /* 20px */
+  --space-6:               1.5rem;    /* 24px */
+  --space-8:               2rem;      /* 32px */
+  --space-10:              2.5rem;    /* 40px */
+  --space-12:              3rem;      /* 48px */
+  --space-16:              4rem;      /* 64px */
+  --space-20:              5rem;      /* 80px */
+  --space-24:              6rem;      /* 96px */
+  --space-32:              8rem;      /* 128px */
+  --space-40:              10rem;     /* 160px */
+  --space-48:              12rem;     /* 192px */
+
+
+  /* ----------------------------------------------------------
+   * LAYOUT
+   * ---------------------------------------------------------- */
+
+  --container-sm:          640px;
+  --container-md:          768px;
+  --container-lg:          1024px;
+  --container-xl:          1280px;
+  --container-2xl:         1440px;
+  --container-max:         1600px;
+
+  --section-padding-y:     var(--space-24);
+  --section-padding-x:     var(--space-8);
+
+  --grid-cols-default:     12;
+  --grid-gap:              var(--space-6);
+
+
+  /* ----------------------------------------------------------
+   * BORDER RADIUS
+   * Brand direction: rounded, almost pill-like on all interactive
+   * elements — buttons, cards, inputs, badges, tags
+   * ---------------------------------------------------------- */
+
+  --radius-none:           0;
+  --radius-xs:             6px;
+  --radius-sm:             10px;
+  --radius-md:             16px;
+  --radius-lg:             24px;
+  --radius-xl:             32px;
+  --radius-2xl:            40px;
+  --radius-3xl:            56px;
+  --radius-pill:           9999px;   /* ← DEFAULT for buttons, tags, badges */
+  --radius-circle:         50%;
+
+  /* Semantic radius assignments */
+  --radius-button:         var(--radius-pill);    /* All buttons: pill shape */
+  --radius-card:           var(--radius-xl);      /* Cards: very rounded */
+  --radius-input:          var(--radius-pill);    /* Inputs: pill shape */
+  --radius-badge:          var(--radius-pill);    /* Badges: pill shape */
+  --radius-image:          var(--radius-lg);      /* Images: softly rounded */
+  --radius-modal:          var(--radius-2xl);     /* Modals: very rounded */
+  --radius-tooltip:        var(--radius-md);      /* Tooltips */
+
+
+  /* ----------------------------------------------------------
+   * SHADOWS
+   * ---------------------------------------------------------- */
+
+  --shadow-xs:             0 1px 2px rgba(5, 77, 74, 0.05);
+  --shadow-sm:             0 2px 6px rgba(5, 77, 74, 0.08);
+  --shadow-md:             0 4px 16px rgba(5, 77, 74, 0.10);
+  --shadow-lg:             0 8px 32px rgba(5, 77, 74, 0.14);
+  --shadow-xl:             0 16px 56px rgba(5, 77, 74, 0.18);
+  --shadow-2xl:            0 24px 80px rgba(5, 77, 74, 0.24);
+
+  /* Teal glow — CTA buttons, card highlights */
+  --shadow-teal-sm:        0 4px 16px rgba(52, 168, 160, 0.22);
+  --shadow-teal-md:        0 8px 32px rgba(52, 168, 160, 0.32);
+  --shadow-mint-sm:        0 4px 16px rgba(125, 192, 164, 0.20);
+  --shadow-mint-md:        0 8px 32px rgba(125, 192, 164, 0.30);
+
+
+  /* ----------------------------------------------------------
+   * BORDERS
+   * ---------------------------------------------------------- */
+
+  --border-width-thin:     1px;
+  --border-width-base:     1.5px;
+  --border-width-thick:    2px;
+  --border-width-heavy:    3px;
+
+  --border-default:        var(--border-width-thin) solid var(--border-light);
+  --border-accent-line:    var(--border-width-thick) solid var(--color-teal-bright);
+  --border-dark-line:      var(--border-width-thin) solid var(--color-teal-deep);
+
+
+  /* ----------------------------------------------------------
+   * NOTE: Transitions, z-index, navigation, hero section,
+   * and form/input tokens are intentionally omitted from this
+   * file. This token set is optimised for social media post
+   * generation, not web UI. Claude should not reference or
+   * generate web navigation or form patterns from this file.
+   * ---------------------------------------------------------- */
+
+
+  /* ----------------------------------------------------------
+   * COMPONENT TOKENS — BUTTONS
+   * Shape: always pill (--radius-pill)
+   * Font: CircularStd-Bold, UPPERCASE, 2px letter-spacing
+   * ---------------------------------------------------------- */
+
+  /* Primary CTA — Deep teal fill */
+  --btn-primary-bg:              var(--color-teal-deep);
+  --btn-primary-bg-hover:        var(--color-teal-deep-90);
+  --btn-primary-text:            var(--color-white);
+  --btn-primary-border:          transparent;
+  --btn-primary-shadow:          var(--shadow-md);
+  --btn-primary-shadow-hover:    var(--shadow-teal-md);
+
+  /* Secondary CTA — Bright teal fill */
+  --btn-secondary-bg:            var(--color-teal-bright);
+  --btn-secondary-bg-hover:      var(--color-teal-bright-80);
+  --btn-secondary-text:          var(--color-white);
+  --btn-secondary-border:        transparent;
+  --btn-secondary-shadow:        var(--shadow-teal-sm);
+  --btn-secondary-shadow-hover:  var(--shadow-teal-md);
+
+  /* Outline — Deep teal border on transparent */
+  --btn-outline-bg:              transparent;
+  --btn-outline-bg-hover:        var(--color-teal-deep);
+  --btn-outline-text:            var(--color-teal-deep);
+  --btn-outline-text-hover:      var(--color-white);
+  --btn-outline-border:          var(--color-teal-deep);
+
+  /* Ghost — For use on dark/teal backgrounds */
+  --btn-ghost-bg:                transparent;
+  --btn-ghost-bg-hover:          rgba(255, 255, 255, 0.14);
+  --btn-ghost-text:              var(--color-white);
+  --btn-ghost-border:            rgba(255, 255, 255, 0.45);
+
+  /* Mint — Subtle on light backgrounds */
+  --btn-mint-bg:                 var(--color-mint-light);
+  --btn-mint-bg-hover:           var(--color-mint-mid);
+  --btn-mint-text:               var(--color-teal-deep);
+  --btn-mint-border:             transparent;
+
+  /* Button sizing */
+  --btn-padding-sm:              var(--space-2) var(--space-5);
+  --btn-padding-md:              var(--space-3) var(--space-8);
+  --btn-padding-lg:              var(--space-4) var(--space-10);
+  --btn-radius:                  var(--radius-pill);         /* Always pill */
+  --btn-font:                    var(--font-ui);
+  --btn-font-weight:             var(--font-bold);
+  --btn-letter-spacing:          2px;                        /* Accent spacing */
+  --btn-text-transform:          uppercase;                  /* Always uppercase */
+  --btn-font-size:               var(--text-sm);
+  --btn-transition:              var(--transition-default);
+
+
+  /* ----------------------------------------------------------
+   * COMPONENT TOKENS — CARDS
+   * Shape: very rounded (--radius-xl / --radius-card)
+   * ---------------------------------------------------------- */
+
+  --card-bg:                     var(--color-white);
+  --card-bg-mint:                var(--color-mint-light);
+  --card-bg-sand:                var(--color-sand);
+  --card-bg-dark:                var(--color-teal-deep);
+  --card-border:                 var(--border-default);
+  --card-radius:                 var(--radius-card);         /* --radius-xl = 32px */
+  --card-padding:                var(--space-8);
+  --card-shadow:                 var(--shadow-md);
+  --card-shadow-hover:           var(--shadow-xl);
+  --card-transition:             var(--transition-shadow), var(--transition-transform);
+
+  --card-service-accent-bar:     4px solid var(--color-teal-bright);
+  --card-service-icon-size:      3rem;
+  --card-service-icon-color:     var(--color-teal-bright);
+
+
+  /* ----------------------------------------------------------
+   * COMPONENT TOKENS — EYEBROW LABELS
+   * Uses accent font spec: CircularStd-Bold, UPPERCASE, 2px tracking
+   * ---------------------------------------------------------- */
+
+  --eyebrow-font:                var(--font-accent);
+  --eyebrow-weight:              var(--font-bold);
+  --eyebrow-color:               var(--color-teal-bright);
+  --eyebrow-tracking:            2px;
+  --eyebrow-transform:           uppercase;
+
+
+  /* ----------------------------------------------------------
+   * COMPONENT TOKENS — BADGES / TAGS
+   * Shape: always pill
+   * ---------------------------------------------------------- */
+
+  --badge-radius:                var(--radius-pill);
+  --badge-padding:               var(--space-1) var(--space-3);
+  --badge-font-size:             var(--text-xs);
+  --badge-font-weight:           var(--font-bold);
+  --badge-tracking:              2px;
+  --badge-transform:             uppercase;
+  --badge-font:                  var(--font-accent);
+
+  --badge-anti-aging-bg:         var(--color-mint-light);
+  --badge-anti-aging-text:       var(--color-teal-deep);
+  --badge-regenerative-bg:       var(--color-teal-deep);
+  --badge-regenerative-text:     var(--color-white);
+  --badge-aesthetic-bg:          var(--color-sand);
+  --badge-aesthetic-text:        var(--color-teal-deep);
+  --badge-cardiovascular-bg:     var(--color-sand);
+  --badge-cardiovascular-text:   var(--color-teal-deep);
+  --badge-wellness-bg:           var(--color-mint-mid);
+  --badge-wellness-text:         var(--color-white);
+
+
+  /* ----------------------------------------------------------
+   * DECORATIVE / HEADING ACCENTS
+   * ---------------------------------------------------------- */
+
+  --divider-color:               var(--color-sand-80);
+  --divider-accent-color:        var(--color-teal-bright);
+  --divider-dark-color:          var(--color-teal-deep-80);
+
+  --heading-accent-line-width:   48px;
+  --heading-accent-line-height:  3px;
+  --heading-accent-line-color:   var(--color-teal-bright);
+
+
+  /* ----------------------------------------------------------
+   * GRADIENTS
+   * ---------------------------------------------------------- */
+
+  --gradient-brand:              linear-gradient(135deg, var(--color-teal-deep) 0%, var(--color-teal-bright) 100%);
+  --gradient-mint:               linear-gradient(135deg, var(--color-mint-light) 0%, var(--color-mint-mid) 100%);
+  --gradient-hero-dark:          linear-gradient(180deg, var(--color-teal-deep) 0%, var(--color-teal-deep-80) 100%);
+  --gradient-teal-mint:          linear-gradient(135deg, var(--color-teal-deep) 0%, var(--color-mint-mid) 100%);
+  --gradient-sand-white:         linear-gradient(180deg, var(--color-sand) 0%, var(--color-white) 100%);
+  --gradient-white-sand:         linear-gradient(180deg, var(--color-white) 0%, var(--color-sand) 100%);
+  --gradient-image-overlay:      linear-gradient(
+                                   to right,
+                                   rgba(5, 77, 74, 0.82) 0%,
+                                   rgba(5, 77, 74, 0.35) 60%,
+                                   rgba(5, 77, 74, 0.10) 100%
+                                 );
+
+
+  /* ----------------------------------------------------------
+   * IMAGES
+   * ---------------------------------------------------------- */
+
+  --image-radius:                var(--radius-lg);
+  --image-radius-lg:             var(--radius-xl);
+  --avatar-size-sm:              2.5rem;
+  --avatar-size-md:              4rem;
+  --avatar-size-lg:              6rem;
+  --avatar-size-xl:              10rem;
+
+
+  /* ----------------------------------------------------------
+   * CLINIC / CONTACT INFO
+   * ---------------------------------------------------------- */
+
+  --clinic-primary-name:         "XanoGene Clinic";
+  --clinic-primary-location:     "Puerto Rico";
+  --clinic-secondary-name:       "Aluma Wellness";
+  --clinic-secondary-location:   "Altamonte Springs, Florida";
+  --clinic-tertiary-name:        "Body Rejuvenation";
+  --clinic-tertiary-location:    "Hallandale Beach, Florida";
+
+  --phone-pr:                    "787-761-5880";
+  --phone-ponce:                 "939-900-4073";
+  --phone-aluma:                 "+1 407-910-1028";
+  --phone-body-rejuv:            "+1 954-532-8580";
+
+  --social-instagram:            "https://www.instagram.com/doctor_ageless/";
+  --social-facebook:             "https://www.facebook.com/profile.php?id=100048993456549";
+
+
+  /* ----------------------------------------------------------
+   * ACCESSIBILITY
+   * ---------------------------------------------------------- */
+
+  --focus-ring:                  0 0 0 3px rgba(52, 168, 160, 0.50);
+  --focus-ring-dark:             0 0 0 3px rgba(5, 77, 74, 0.40);
+  --focus-ring-offset:           2px;
+  --min-tap-target:              44px;
+
+
+  /* ----------------------------------------------------------
+   * BREAKPOINTS (reference only — use in media queries)
+   * --bp-sm:  640px
+   * --bp-md:  768px
+   * --bp-lg:  1024px
+   * --bp-xl:  1280px
+   * --bp-2xl: 1440px
+   * ---------------------------------------------------------- */
+
+}
+
+
+/* ============================================================
+ * DARK MODE OVERRIDES
+ * ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary:          var(--color-teal-deep);
+    --bg-secondary:        var(--color-teal-deep-80);
+    --bg-tertiary:         var(--color-teal-deep-90);
+    --text-primary:        var(--color-mint-light);
+    --text-secondary:      var(--color-mint-mid);
+    --text-muted:          var(--color-neutral-300);
+    --text-heading:        var(--color-white);
+    --border-light:        var(--color-teal-deep-80);
+    --border-medium:       var(--color-teal-bright-80);
+    --card-bg:             var(--color-teal-deep-80);
+    --input-bg:            var(--color-teal-deep);
+    --nav-bg:              var(--color-teal-deep);
+    --nav-text:            var(--color-mint-light);
+  }
+}
+
+
+/* ============================================================
+ * UTILITY CLASSES — BRAND COLORS
+ * ============================================================ */
+
+.text-teal-deep     { color: var(--color-teal-deep); }
+.text-teal-bright   { color: var(--color-teal-bright); }
+.text-mint-mid      { color: var(--color-mint-mid); }
+.text-on-dark       { color: var(--color-white); }
+.bg-white           { background-color: var(--color-white); }
+.bg-mint-light      { background-color: var(--color-mint-light); }
+.bg-teal-deep       { background-color: var(--color-teal-deep); }
+.bg-teal-bright     { background-color: var(--color-teal-bright); }
+.bg-sand            { background-color: var(--color-sand); }
+.border-teal-bright { border-color: var(--color-teal-bright); }
+.border-teal-deep   { border-color: var(--color-teal-deep); }
+
+
+/* ============================================================
+ * @FONT-FACE DECLARATIONS
+ * Source: https://github.com/sisi-prompt/fonts (raw CDN)
+ * ============================================================ */
+
+/* Heading & UI accent font */
+@font-face {
+  font-family: 'CircularStd-Bold';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Body / paragraph font */
+@font-face {
+  font-family: 'CircularStd-Book';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Book.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Subtitle / editorial serif font */
+@font-face {
+  font-family: 'PPEditorialNew-Ultralight';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/PPEditorialNew-Ultralight-BF644b21500d0c0.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ============================================================
+ * TYPOGRAPHY UTILITY CLASSES
+ * Enforces font rules defined in tokens above
+ * ============================================================ */
+
+/* Heading style — CircularStd-Bold, UPPERCASE, no letter-spacing */
+.type-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  text-transform: var(--font-heading-transform);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--font-heading-leading);
+}
+
+/* Subtitle style — PPEditorialNew-Ultralight, line-height 1.1 */
+.type-subtitle {
+  font-family: var(--font-subtitle);
+  font-weight: var(--font-subtitle-weight);
+  text-transform: var(--font-subtitle-transform);
+  letter-spacing: var(--font-subtitle-tracking);
+  line-height: var(--font-subtitle-leading);
+}
+
+/* Body style — CircularStd-Book, 0.7px tracking, 1.3em line-height */
+.type-body {
+  font-family: var(--font-body);
+  font-weight: var(--font-body-weight);
+  text-transform: var(--font-body-transform);
+  letter-spacing: var(--font-body-tracking);
+  line-height: var(--font-body-leading);
+}
+
+/* Accent / label style — CircularStd-Bold, UPPERCASE, 2px tracking */
+.type-accent {
+  font-family: var(--font-accent);
+  font-weight: var(--font-accent-weight);
+  text-transform: var(--font-accent-transform);
+  letter-spacing: var(--font-accent-tracking);
+  line-height: var(--font-accent-leading);
+}
+
+
+/* ============================================================
+ * SOCIAL MEDIA — CANVAS SIZES
+ * Claude must use these exact pixel dimensions when generating
+ * social media post layouts. Always design at these sizes.
+ * ============================================================ */
+
+/*
+ * INSTAGRAM
+ *   Square post:        1080 × 1080 px   (ratio 1:1)
+ *   Portrait post:      1080 × 1350 px   (ratio 4:5)  ← preferred for feed
+ *   Story / Reel:       1080 × 1920 px   (ratio 9:16)
+ *   Carousel slide:     1080 × 1080 px   (ratio 1:1)
+ *
+ * FACEBOOK
+ *   Feed post:          1200 × 1200 px   (ratio 1:1)
+ *   Story:              1080 × 1920 px   (ratio 9:16)
+ *   Cover photo:        1640 × 856 px
+ *
+ * LINKEDIN
+ *   Feed post image:    1200 × 627 px    (ratio ~1.91:1)
+ *   Portrait post:      1080 × 1350 px   (ratio 4:5)
+ *
+ * GENERAL SAFE ZONE
+ *   Keep all critical text and logos within the inner
+ *   safe area: 120px inset from all edges on 1080-wide formats.
+ *   This prevents cropping across platforms.
+ */
+
+:root {
+  /* Canvas dimensions as tokens for reference */
+  --canvas-ig-square-w:        1080px;
+  --canvas-ig-square-h:        1080px;
+  --canvas-ig-portrait-w:      1080px;
+  --canvas-ig-portrait-h:      1350px;
+  --canvas-story-w:            1080px;
+  --canvas-story-h:            1920px;
+  --canvas-linkedin-w:         1200px;
+  --canvas-linkedin-h:         627px;
+  --canvas-safe-zone-inset:    120px;
+}
+
+
+/* ============================================================
+ * SOCIAL MEDIA — CONTENT HIERARCHY
+ * How to layer text elements on a post canvas.
+ * Claude should follow this structure unless the brief
+ * calls for something different (e.g. a quote-only post).
+ * ============================================================ */
+
+/*
+ * STANDARD POST ANATOMY (top to bottom):
+ *
+ *   1. EYEBROW / CATEGORY LABEL  (optional)
+ *      font-accent · uppercase · 2px tracking · teal-bright
+ *      e.g. "Regenerative Medicine" · "Anti-Aging" · "Wellness"
+ *
+ *   2. HEADLINE
+ *      font-heading · uppercase · no letter-spacing · large
+ *      1–7 words max. This is the hook. Bold, punchy.
+ *
+ *   3. SUBTITLE / SUPPORTING LINE  (optional)
+ *      font-subtitle · PPEditorialNew-Ultralight · line-height 1.1
+ *      1–2 lines. Adds context or emotional depth to the headline.
+ *
+ *   4. BODY COPY  (optional — skip for pure visual posts)
+ *      font-body · CircularStd-Book · 2–4 lines max on a post
+ *      Never more than 40 words on a single social image.
+ *
+ *   5. CTA / HANDLE  (always present)
+ *      font-accent · uppercase · 2px tracking
+ *      e.g. "@doctor_ageless" · "dr-ageless.com" · "Book Now"
+ *
+ *   6. LOGO / BRAND MARK  (always present — see logo section below)
+ *
+ * SPACING RULE:
+ *   Generous whitespace is preferred over cramming content.
+ *   A post with 5 words and strong visuals beats a cluttered one.
+ */
+
+
+/* ============================================================
+ * SOCIAL MEDIA — LOGO & BRAND MARK PLACEMENT
+ * ============================================================ */
+
+/*
+ * The Dr. Ageless logo / wordmark must appear on every post.
+ *
+ * PREFERRED POSITIONS (in order of preference):
+ *   1. Bottom-right corner — most common, unobtrusive
+ *   2. Bottom-center — centered layouts or symmetrical designs
+ *   3. Top-left — when bottom is occupied by a strong visual
+ *
+ * SIZE:
+ *   Minimum: 120px wide on a 1080px canvas (never smaller)
+ *   Maximum: 200px wide — logo should accent, not dominate
+ *
+ * CLEARANCE:
+ *   Always leave at least 48px of space around the logo.
+ *   Never place text or graphic elements within that margin.
+ *
+ * ON DARK BACKGROUNDS:  use white / light version of mark
+ * ON LIGHT BACKGROUNDS: use --color-teal-deep version of mark
+ *
+ * If no logo asset is available, use the text wordmark:
+ *   "DR. AGELESS" in font-heading (CircularStd-Bold, uppercase)
+ *   paired with a thin horizontal rule in --color-teal-bright
+ */
+
+:root {
+  --logo-min-width:            120px;
+  --logo-max-width:            200px;
+  --logo-clearance:            48px;
+  --logo-preferred-position:  "bottom-right";
+}
+
+
+/* ============================================================
+ * BRAND VOICE & TONE — FOR POST COPY
+ * These guidelines apply to any text Claude writes for
+ * Dr. Ageless social media. Visual and verbal identity
+ * must feel cohesive.
+ * ============================================================ */
+
+/*
+ * PERSONALITY:
+ *   Sophisticated · Warm · Scientific · Empowering · Premium
+ *   Think: a world-class doctor who is also genuinely inspiring.
+ *   Not cold or clinical. Not over-hyped or salesy.
+ *
+ * TONE SPECTRUM:
+ *   Authoritative ←————————————→ Approachable
+ *   The sweet spot is closer to authoritative, but never arrogant.
+ *
+ * COPY RULES:
+ *   ✓ Use active voice
+ *   ✓ Short, declarative sentences work best on social
+ *   ✓ Lead with the benefit or the insight, not the treatment name
+ *   ✓ Numbers and specifics add credibility ("70km per decade")
+ *   ✓ Questions are allowed — they invite engagement
+ *   ✓ Bilingual (English / Spanish) posts are appropriate for PR audience
+ *   ✗ Never use exclamation marks more than once per post
+ *   ✗ Avoid filler phrases: "amazing", "game-changing", "revolutionary"
+ *   ✗ No emojis in headlines. Emojis only in body copy, sparingly.
+ *   ✗ Never make medical claims without a qualifier
+ *     ("may", "can help", "evidence suggests")
+ *
+ * RECURRING BRAND PHRASES (use as inspiration, not verbatim):
+ *   "Age less. Live more."
+ *   "Science-backed. Results-driven."
+ *   "Longevity starts now."
+ *   "Inside & out."
+ *   "Precision medicine. Personalized results."
+ */
+
+
+/* ============================================================
+ * SOCIAL MEDIA — VISUAL STYLE GUARDRAILS
+ * What Claude should and should not do when designing posts.
+ * These preserve brand identity without restricting creativity.
+ * ============================================================ */
+
+/*
+ * ALWAYS:
+ *   ✓ Use only the 6 brand colors (+ their tonal derivatives)
+ *   ✓ Include at least one brand color as background or dominant element
+ *   ✓ Use rounded corners on all cards, overlays, and graphic elements
+ *   ✓ Ensure strong contrast between text and background
+ *     (deep teal on white/mint · white on deep teal · never light on light)
+ *   ✓ Keep layouts clean — negative space is intentional and valued
+ *   ✓ The overall mood should feel premium, calm, and modern
+ *
+ * NEVER:
+ *   ✗ Use colors outside the brand palette (no random gradients,
+ *     no black backgrounds, no warm-toned colors like orange or red)
+ *   ✗ Use decorative or display fonts — only the 3 brand fonts
+ *   ✗ Use sharp / angular design elements (hard corners on boxes/chips)
+ *   ✗ Create cluttered, text-heavy layouts — less is more
+ *   ✗ Use stock-photo aesthetics (generic blue tones, corporate grey)
+ *   ✗ Mix more than 3 colors in a single post composition
+ *
+ * CREATIVE FREEDOM:
+ *   Within the above guardrails, Claude has full creative latitude.
+ *   Layouts, compositions, image treatments, text sizing, use of
+ *   whitespace, and visual hierarchy can vary freely post to post.
+ *   Every post should feel fresh while remaining unmistakably Dr. Ageless.
+ */
+
+
+/* ============================================================
+ * GLOBAL BASE STYLES
+ * ============================================================ */
+
+/* Paragraph spacing — 18px margin below every paragraph */
+p {
+  margin-bottom: 18px;
+}
+
+/* Minimum font size — 28px floor across all text-bearing elements.
+ * No explicit sizes are set here; Claude is free to scale up
+ * as needed. This only prevents anything from going below 28px. */
+p,
+h1, h2, h3, h4, h5, h6,
+li, dt, dd,
+label, input, textarea, select, button,
+figcaption, caption, blockquote, cite,
+a, span, td, th {
+  font-size: max(28px, 1em);
+}
