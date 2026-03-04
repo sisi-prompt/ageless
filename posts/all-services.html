@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ageless — Ecosistema de Tratamientos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+@font-face {
+  font-family: 'CircularStd-Bold';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'CircularStd-Book';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/CircularStd-Book.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialNew-Ultralight';
+  src: url('https://raw.githubusercontent.com/sisi-prompt/fonts/main/PPEditorialNew-Ultralight-BF644b21500d0c0.otf') format('opentype');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+
+:root {
+  --color-white: #ffffff;
+  --color-mint-light: #d2e8e1;
+  --color-mint-mid: #7dc0a4;
+  --color-teal-deep: #054d4a;
+  --color-teal-bright: #34a8a0;
+  --color-sand: #eae7e0;
+  --color-teal-deep-90: #043e3b;
+  --color-sand-40: #f4f2ef;
+  --color-neutral-700: #2a3e3c;
+  --color-neutral-500: #5a706d;
+  --font-heading: 'CircularStd-Bold', 'Futura', 'Trebuchet MS', sans-serif;
+  --font-subtitle: 'PPEditorialNew-Ultralight', 'Georgia', serif;
+  --font-body: 'CircularStd-Book', 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: 'CircularStd-Bold', 'Futura', 'Trebuchet MS', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0d1f1e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 20px;
+  font-family: var(--font-body);
+}
+
+.slide-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 540px;
+}
+
+/* POST — rendered at 540px, exported at 1080×1440 */
+.post {
+  width: 540px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ─── SLIDE 1 — COVER ─────────────────────────────────────── */
+.slide-1 {
+  background: var(--color-teal-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 54px 48px 48px;
+}
+
+.slide-1 .bg-arc {
+  position: absolute;
+  top: -140px; right: -140px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52,168,160,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.slide-1 .bg-arc-2 {
+  position: absolute;
+  bottom: -100px; left: -80px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,192,164,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.slide-1 .top-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+.slide-1 .eyebrow {
+  font-family: var(--font-accent);
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-teal-bright);
+}
+.slide-1 .slide-num {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.slide-1 .headline-block {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.slide-1 h1 {
+  font-family: var(--font-heading);
+  font-size: 72px;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  color: var(--color-white);
+}
+.slide-1 h1 span {
+  color: var(--color-teal-bright);
+}
+.slide-1 .subtitle {
+  font-family: var(--font-subtitle);
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--color-mint-light);
+  max-width: 380px;
+}
+
+.slide-1 .accent-line {
+  width: 48px; height: 3px;
+  background: var(--color-teal-bright);
+  border-radius: 2px;
+}
+
+.slide-1 .toc-block {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slide-1 .toc-item {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.62);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slide-1 .toc-item .toc-num {
+  font-family: var(--font-accent);
+  font-size: 12px;
+  color: var(--color-teal-bright);
+  letter-spacing: 1px;
+  min-width: 18px;
+}
+
+.slide-1 .bottom-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 18px;
+}
+.slide-1 .handle {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── SLIDE TEMPLATE — CONTENT SLIDES ───────────────────────── */
+.content-slide {
+  display: flex;
+  flex-direction: column;
+  padding: 52px 48px 44px;
+}
+.content-slide.light-bg {
+  background: var(--color-white);
+}
+.content-slide.mint-bg {
+  background: var(--color-mint-light);
+}
+.content-slide.sand-bg {
+  background: var(--color-sand-40);
+}
+.content-slide.dark-bg {
+  background: var(--color-teal-deep);
+}
+
+/* decorative blob */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.slide-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.slide-eyebrow {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-teal-bright);
+}
+.slide-counter {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: rgba(5,77,74,0.35);
+}
+.slide-counter.on-dark {
+  color: rgba(255,255,255,0.3);
+}
+
+.slide-title {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--color-teal-deep);
+  margin-bottom: 6px;
+}
+.slide-title.on-dark { color: var(--color-white); }
+
+.accent-bar {
+  width: 40px; height: 3px;
+  background: var(--color-teal-bright);
+  border-radius: 2px;
+  margin-bottom: 26px;
+}
+
+.treatments-label {
+  font-family: var(--font-accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-teal-bright);
+  margin-bottom: 10px;
+}
+
+.treatment-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.treatment-list li {
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  color: var(--color-neutral-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.3;
+}
+.treatment-list li.on-dark { color: rgba(255,255,255,0.85); }
+.treatment-list li::before {
+  content: '—';
+  color: var(--color-teal-bright);
+  font-family: var(--font-accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.benefits-block {
+  background: var(--color-teal-deep);
+  border-radius: 20px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.benefits-block.light {
+  background: var(--color-mint-light);
+}
+.benefits-block.teal-bright {
+  background: var(--color-teal-bright);
+}
+.benefits-title {
+  font-family: var(--font-accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 6px;
+}
+.benefits-title.dark { color: rgba(5,77,74,0.55); }
+.benefit-item {
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.3;
+}
+.benefit-item.dark { color: var(--color-teal-deep); }
+.benefit-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--color-teal-bright);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #fff;
+}
+.benefit-check.light-check {
+  background: var(--color-white);
+  color: var(--color-teal-deep);
+}
+
+.benefit-text-block {
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.benefit-text-block.light {
+  background: rgba(5,77,74,0.06);
+  border: 1px solid rgba(5,77,74,0.1);
+}
+.benefit-text {
+  font-family: var(--font-subtitle);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--color-mint-light);
+  font-style: italic;
+}
+.benefit-text.dark {
+  color: var(--color-neutral-700);
+}
+
+.slide-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  border-top: 1px solid rgba(5,77,74,0.1);
+  padding-top: 14px;
+}
+.slide-bottom.on-dark {
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.bottom-handle {
+  font-family: var(--font-accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(5,77,74,0.35);
+}
+.bottom-handle.on-dark { color: rgba(255,255,255,0.3); }
+.bottom-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-teal-bright);
+}
+
+/* ─── SLIDE 8 — CTA ─────────────────────────────────────────── */
+.slide-cta {
+  background: var(--color-teal-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 48px;
+  text-align: center;
+}
+.slide-cta .cta-eyebrow {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--color-teal-bright);
+  margin-bottom: 20px;
+}
+.slide-cta h2 {
+  font-family: var(--font-heading);
+  font-size: 68px;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 22px;
+  letter-spacing: -1px;
+}
+.slide-cta h2 em {
+  font-style: normal;
+  color: var(--color-teal-bright);
+}
+.slide-cta .cta-divider {
+  width: 48px; height: 3px;
+  background: var(--color-teal-bright);
+  border-radius: 2px;
+  margin: 0 auto 26px;
+}
+.slide-cta .cta-subtitle {
+  font-family: var(--font-subtitle);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-mint-light);
+  max-width: 360px;
+  margin: 0 auto 36px;
+  font-style: italic;
+}
+.cta-pill {
+  background: var(--color-teal-bright);
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: 14px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 9999px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+.cta-handle-big {
+  font-family: var(--font-accent);
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.slide-cta .bg-circle-1 {
+  position: absolute;
+  top: -160px; right: -160px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52,168,160,0.16) 0%, transparent 70%);
+}
+.slide-cta .bg-circle-2 {
+  position: absolute;
+  bottom: -120px; left: -120px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,192,164,0.1) 0%, transparent 70%);
+}
+
+/* ─── DOWNLOAD BUTTON ─────────────────────────────────────── */
+.download-btn {
+  width: 540px;
+  padding: 15px 0;
+  background: var(--color-teal-deep);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border-radius: 0 0 16px 16px;
+  transition: background 0.2s;
+}
+.download-btn:hover { background: var(--color-teal-bright); }
+
+.slide-label {
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 1 — COVER
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 1 — Cover</div>
+  <div class="post slide-1" data-export-w="1080" data-export-h="1440" id="slide-1">
+    <div class="bg-arc"></div>
+    <div class="bg-arc-2"></div>
+
+    <div class="top-block">
+      <div class="eyebrow">Ecosistema de Tratamientos</div>
+      <div class="slide-num">1 / 8</div>
+    </div>
+
+    <div class="headline-block">
+      <div class="accent-line"></div>
+      <h1>Age<br><span>Less.</span><br>Live<br>More.</h1>
+      <p class="subtitle">Descubre todos los tratamientos que ofrecemos para transformar tu vida.</p>
+    </div>
+
+    <div class="toc-block">
+      <div class="toc-item"><span class="toc-num">01</span>Optimización metabólica y peso</div>
+      <div class="toc-item"><span class="toc-num">02</span>Medicina estética</div>
+      <div class="toc-item"><span class="toc-num">03</span>Longevidad y medicina regenerativa</div>
+      <div class="toc-item"><span class="toc-num">04</span>Terapias de recuperación</div>
+      <div class="toc-item"><span class="toc-num">05</span>Estética facial y corporal avanzada</div>
+      <div class="toc-item"><span class="toc-num">06</span>IV Therapy y optimización celular</div>
+    </div>
+
+    <div class="bottom-bar">
+      <span class="handle">@doctor_ageless</span>
+      <span class="handle" style="color:rgba(255,255,255,0.2)">dr-ageless.com</span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-1','dr-ageless-cover',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 2 — METABOLIC
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 2 — Metabólica</div>
+  <div class="post content-slide light-bg" data-export-w="1080" data-export-h="1440" id="slide-2" style="position:relative;">
+    <div class="blob" style="top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(210,232,225,0.7) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow">01 — Metabolismo</span>
+      <span class="slide-counter">2 / 8</span>
+    </div>
+
+    <div class="slide-title">Optimización<br>Metabólica y<br>Control de Peso</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Tratamientos</div>
+    <ul class="treatment-list">
+      <li>Terapias con GLP-1</li>
+      <li>Péptidos para pérdida de peso</li>
+      <li>Hormone Replacement Therapy (HRT)</li>
+      <li>Optimización hormonal masculina y femenina</li>
+    </ul>
+
+    <div class="benefits-block">
+      <div class="benefits-title">Beneficios</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Reducción de grasa corporal</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Mejor control del apetito</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Más energía y metabolismo optimizado</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Mejor composición corporal</div>
+    </div>
+
+    <div class="slide-bottom">
+      <span class="bottom-handle">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-2','dr-ageless-metabolica',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 3 — ESTETICA
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 3 — Estética</div>
+  <div class="post content-slide mint-bg" data-export-w="1080" data-export-h="1440" id="slide-3" style="position:relative;">
+    <div class="blob" style="bottom:-60px;right:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(125,192,164,0.4) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow">02 — Estética</span>
+      <span class="slide-counter">3 / 8</span>
+    </div>
+
+    <div class="slide-title">Medicina<br>Estética<br>Avanzada</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Tratamientos</div>
+    <ul class="treatment-list">
+      <li>Neurotoxinas (Botox / Dysport)</li>
+      <li>Dermal fillers</li>
+      <li>Biofillers con plasma gel</li>
+      <li>Rellenos con grasa autóloga</li>
+      <li>PRP facial</li>
+    </ul>
+
+    <div class="benefit-text-block light" style="margin-top:auto;">
+      <p class="benefit-text dark">Rejuvenecimiento natural utilizando tecnología avanzada y, en muchos casos, componentes de tu propio cuerpo.</p>
+    </div>
+
+    <div class="slide-bottom" style="border-top: 1px solid rgba(5,77,74,0.12); margin-top: 16px;">
+      <span class="bottom-handle">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-3','dr-ageless-estetica',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 4 — LONGEVIDAD
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 4 — Longevidad</div>
+  <div class="post content-slide dark-bg" data-export-w="1080" data-export-h="1440" id="slide-4" style="position:relative;">
+    <div class="blob" style="top:-100px;left:-100px;width:340px;height:340px;background:radial-gradient(circle,rgba(52,168,160,0.2) 0%,transparent 70%);"></div>
+    <div class="blob" style="bottom:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(125,192,164,0.12) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow" style="color:var(--color-teal-bright);">04 — Longevidad</span>
+      <span class="slide-counter on-dark">4 / 8</span>
+    </div>
+
+    <div class="slide-title on-dark">Longevidad<br>y Medicina<br>Regenerativa</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Tratamientos</div>
+    <ul class="treatment-list" style="flex:1;">
+      <li class="on-dark">Stem Cell Therapy</li>
+      <li class="on-dark">Stem Cell Banking</li>
+      <li class="on-dark">Terapias avanzadas de regeneración celular</li>
+    </ul>
+
+    <div class="benefit-text-block" style="margin-bottom:0;">
+      <p class="benefit-text">Estimula la reparación celular, mejora la salud sistémica y apoya procesos de longevidad.</p>
+    </div>
+
+    <div class="slide-bottom on-dark" style="margin-top:20px;">
+      <span class="bottom-handle on-dark">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-4','dr-ageless-longevidad',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 5 — RECOVERY
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 5 — Recuperación</div>
+  <div class="post content-slide sand-bg" data-export-w="1080" data-export-h="1440" id="slide-5" style="position:relative;">
+    <div class="blob" style="top:-60px;right:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(5,77,74,0.06) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow">05 — Recuperación</span>
+      <span class="slide-counter">5 / 8</span>
+    </div>
+
+    <div class="slide-title">Terapias de<br>Recuperación y<br>Optimización</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Tratamientos</div>
+    <ul class="treatment-list">
+      <li>Hyperbaric Oxygen Therapy</li>
+      <li>Red Light Therapy</li>
+      <li>PEMF Therapy</li>
+      <li>EBOO Therapy</li>
+    </ul>
+
+    <div class="benefits-block">
+      <div class="benefits-title">Beneficios</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Recuperación celular</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Mejora del rendimiento físico</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Reducción de inflamación</div>
+      <div class="benefit-item"><span class="benefit-check">✓</span>Optimización del sistema inmune</div>
+    </div>
+
+    <div class="slide-bottom">
+      <span class="bottom-handle">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-5','dr-ageless-recuperacion',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 6 — FACIAL / SKIN
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 6 — Piel</div>
+  <div class="post content-slide light-bg" data-export-w="1080" data-export-h="1440" id="slide-6" style="position:relative;">
+    <div class="blob" style="bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(210,232,225,0.7) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow">06 — Piel</span>
+      <span class="slide-counter">6 / 8</span>
+    </div>
+
+    <div class="slide-title">Tratamientos<br>Avanzados<br>de Piel</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Procedimientos</div>
+    <ul class="treatment-list">
+      <li>CO2 Laser</li>
+      <li>Microneedling</li>
+      <li>HydraFacial</li>
+      <li>Dermaplaning</li>
+      <li>Microdermabrasión</li>
+    </ul>
+
+    <div class="benefit-text-block light" style="margin-top:auto;">
+      <p class="benefit-text dark">Mejora textura, firmeza y luminosidad de la piel con procedimientos clínicamente comprobados.</p>
+    </div>
+
+    <div class="slide-bottom">
+      <span class="bottom-handle">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-6','dr-ageless-piel',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 7 — IV THERAPY
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 7 — IV Therapy</div>
+  <div class="post content-slide dark-bg" data-export-w="1080" data-export-h="1440" id="slide-7" style="position:relative;">
+    <div class="blob" style="top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(52,168,160,0.18) 0%,transparent 70%);"></div>
+
+    <div class="slide-top">
+      <span class="slide-eyebrow" style="color:var(--color-teal-bright);">07 — IV Therapy</span>
+      <span class="slide-counter on-dark">7 / 8</span>
+    </div>
+
+    <div class="slide-title on-dark">Sueroterapia<br>y Optimización<br>Celular</div>
+    <div class="accent-bar"></div>
+
+    <div class="treatments-label">Tratamientos</div>
+    <ul class="treatment-list" style="flex:1;">
+      <li class="on-dark">IV Vitamin Therapy</li>
+      <li class="on-dark">NAD+ Therapy</li>
+      <li class="on-dark">Vitamina D IV</li>
+      <li class="on-dark">Immune Boost Drips</li>
+      <li class="on-dark">Detox & Recovery Drips</li>
+    </ul>
+
+    <div class="benefit-text-block" style="margin-bottom:0;">
+      <p class="benefit-text">Nutrición celular directa para mejorar energía, inmunidad y bienestar general.</p>
+    </div>
+
+    <div class="slide-bottom on-dark" style="margin-top:20px;">
+      <span class="bottom-handle on-dark">@doctor_ageless</span>
+      <span class="bottom-dot"></span>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-7','dr-ageless-iv-therapy',this)">↓ Download PNG</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 8 — CTA
+═══════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 8 — CTA</div>
+  <div class="post slide-cta" data-export-w="1080" data-export-h="1440" id="slide-8" style="position:relative;">
+    <div class="bg-circle-1"></div>
+    <div class="bg-circle-2"></div>
+
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;">
+      <div class="cta-eyebrow">Dr. Ageless</div>
+      <h2>Optimiza<br><em>tu</em><br>Vida.</h2>
+      <div class="cta-divider"></div>
+      <p class="cta-subtitle">Agenda tu consulta o escríbenos por DM para más información.</p>
+      <div class="cta-pill">Agenda Tu Consulta</div>
+      <div class="cta-handle-big" style="margin-top:16px;">@doctor_ageless</div>
+      <div class="cta-handle-big" style="margin-top:6px;font-size:12px;">dr-ageless.com</div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="exportSlide('slide-8','dr-ageless-cta',this)">↓ Download PNG</button>
+</div>
+
+
+<script>
+async function exportSlide(id, filename, btn) {
+  const el = document.getElementById(id);
+  const exportW = parseInt(el.dataset.exportW);
+  const exportH = parseInt(el.dataset.exportH);
+  const displayW = el.offsetWidth;
+  const scale = exportW / displayW;
+
+  btn.textContent = '⏳ Exporting...';
+  btn.disabled = true;
+
+  try {
+    const canvas = await html2canvas(el, {
+      scale: scale,
+      useCORS: true,
+      allowTaint: true,
+      width: displayW,
+      height: el.offsetHeight,
+      backgroundColor: null,
+      logging: false
+    });
+
+    const link = document.createElement('a');
+    link.download = filename + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    btn.textContent = '✓ Downloaded!';
+    setTimeout(() => {
+      btn.textContent = '↓ Download PNG';
+      btn.disabled = false;
+    }, 2200);
+  } catch(e) {
+    btn.textContent = '✗ Error — try again';
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = '↓ Download PNG'; }, 2000);
+  }
+}
+</script>
+</body>
+</html>
