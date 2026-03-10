@@ -137,14 +137,14 @@
   --font-heading-leading:  normal;       /* Normal line spacing */
   --font-heading-weight:   700;
 
-  /* Subtitle — PPEditorialNew-Ultralight | no letter-spacing | line-height 1.1 */
+  /* Subtitle — PPEditorialNew-Ultralight | no letter-spacing | line-height 1.1 | min 46px */
   --font-subtitle:         'PPEditorialNew-Ultralight', 'Georgia', serif;
   --font-subtitle-transform: none;
   --font-subtitle-tracking: 0;           /* No letter spacing */
   --font-subtitle-leading: 1.1;          /* Default — loosen to 1.3–1.5 on large display text */
   --font-subtitle-weight:  200;
 
-  /* Body — CircularStd-Book | letter-spacing 0.7px | line-height 1.3em */
+  /* Body — CircularStd-Book | letter-spacing 0.7px | line-height 1.3em | min 36px */
   --font-body:             'CircularStd-Book', 'Helvetica Neue', Arial, sans-serif;
   --font-body-transform:   none;
   --font-body-tracking:    0.7px;        /* Slight optical spacing */
@@ -170,21 +170,26 @@
 
   /* ----------------------------------------------------------
    * TYPOGRAPHY — SCALE
-   * The minimum font size is 28px — no token in this scale
-   * goes below that. Claude should scale freely upward.
+   * Tiered minimums — Claude must never go below these floors:
+   *   Subtitle (PPEditorialNew-Ultralight): 46px minimum
+   *   Body     (CircularStd-Book):          36px minimum
+   *   All other elements:                   28px minimum
+   * Claude should scale freely upward from these floors.
    * On social post canvases (1080px wide) think in terms of
    * visual weight, not web px sizes.
    * ---------------------------------------------------------- */
 
-  --text-base:             28px;        /* absolute floor — nothing smaller than this */
-  --text-lg:               32px;
-  --text-xl:               38px;
-  --text-2xl:              46px;
-  --text-3xl:              56px;
-  --text-4xl:              68px;
-  --text-5xl:              84px;
-  --text-6xl:              100px;
-  --text-hero:             128px;       /* large display / hero headline */
+  --text-base:             28px;        /* absolute floor for headings/accents/UI */
+  --text-body-min:         36px;        /* absolute floor for body copy */
+  --text-subtitle-min:     46px;        /* absolute floor for subtitles */
+  --text-lg:               46px;
+  --text-xl:               56px;
+  --text-2xl:              68px;
+  --text-3xl:              84px;
+  --text-4xl:              100px;
+  --text-5xl:              120px;
+  --text-6xl:              144px;
+  --text-hero:             168px;       /* large display / hero headline */
 
 
   /* ----------------------------------------------------------
@@ -381,7 +386,7 @@
   --btn-font-weight:             var(--font-bold);
   --btn-letter-spacing:          2px;                        /* Accent spacing */
   --btn-text-transform:          uppercase;                  /* Always uppercase */
-  --btn-font-size:               var(--text-sm);
+  --btn-font-size:               var(--text-base);
   --btn-transition:              var(--transition-default);
 
 
@@ -425,7 +430,7 @@
 
   --badge-radius:                var(--radius-pill);
   --badge-padding:               var(--space-1) var(--space-3);
-  --badge-font-size:             var(--text-xs);
+  --badge-font-size:             var(--text-base);
   --badge-font-weight:           var(--font-bold);
   --badge-tracking:              2px;
   --badge-transform:             uppercase;
@@ -615,7 +620,7 @@
   line-height: var(--font-heading-leading);
 }
 
-/* Subtitle style — PPEditorialNew-Ultralight, line-height 1.1 */
+/* Subtitle style — PPEditorialNew-Ultralight, line-height 1.1, min 46px */
 .type-subtitle {
   font-family: var(--font-subtitle);
   font-weight: var(--font-subtitle-weight);
@@ -624,7 +629,7 @@
   line-height: var(--font-subtitle-leading);
 }
 
-/* Body style — CircularStd-Book, 0.7px tracking, 1.3em line-height */
+/* Body style — CircularStd-Book, 0.7px tracking, 1.3em line-height, min 36px */
 .type-body {
   font-family: var(--font-body);
   font-weight: var(--font-body-weight);
@@ -704,11 +709,11 @@
  *      1–7 words max. This is the hook. Bold, punchy.
  *
  *   3. SUBTITLE / SUPPORTING LINE  (optional)
- *      font-subtitle · PPEditorialNew-Ultralight · line-height 1.1
+ *      font-subtitle · PPEditorialNew-Ultralight · line-height 1.1 · min 46px
  *      1–2 lines. Adds context or emotional depth to the headline.
  *
  *   4. BODY COPY  (optional — skip for pure visual posts)
- *      font-body · CircularStd-Book · 2–4 lines max on a post
+ *      font-body · CircularStd-Book · 2–4 lines max on a post · min 36px
  *      Never more than 40 words on a single social image.
  *
  *   5. CTA / HANDLE  (always present)
@@ -840,14 +845,35 @@ p {
   margin-bottom: 18px;
 }
 
-/* Minimum font size — 28px floor across all text-bearing elements.
- * No explicit sizes are set here; Claude is free to scale up
- * as needed. This only prevents anything from going below 28px. */
-p,
-h1, h2, h3, h4, h5, h6,
-li, dt, dd,
-label, input, textarea, select, button,
+/* -------------------------------------------------------
+ * TIERED MINIMUM FONT SIZES — enforced per role.
+ * These are hard floors. Claude must never go below them.
+ * Always scale upward freely — never downward.
+ *
+ *   Subtitle (PPEditorialNew-Ultralight): 46px minimum
+ *   Body     (CircularStd-Book):          36px minimum
+ *   All other elements:                   28px minimum
+ * ------------------------------------------------------- */
+
+/* Subtitles — PPEditorialNew-Ultralight — 46px floor */
+.type-subtitle,
+h2, h3, h4, h5, h6 {
+  font-size: max(46px, 1em);
+}
+
+/* Body copy — CircularStd-Book — 36px floor */
+.type-body,
+p, li, dt, dd,
 figcaption, caption, blockquote, cite,
-a, span, td, th {
+td, th {
+  font-size: max(36px, 1em);
+}
+
+/* Headings, accents, UI labels, all other elements — 28px floor */
+h1,
+.type-heading,
+.type-accent,
+label, input, textarea, select, button,
+a, span {
   font-size: max(28px, 1em);
 }
